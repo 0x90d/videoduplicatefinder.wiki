@@ -20,6 +20,28 @@ When a match is found, both videos appear together in the duplicate list. The sh
 
 > **Note:** On the first scan with this feature enabled, VDF extracts and caches an audio fingerprint for every video in your database. This takes extra time proportional to the number and length of your videos. Subsequent scans reuse the cached fingerprints, so they are much faster.
 
+## Performance & storage impact
+
+Audio fingerprinting requires **decoding the full audio track** of every video file. Unlike thumbnail extraction (which seeks to a few positions and grabs single frames), audio fingerprinting must read and decode the audio stream from start to finish. This makes the initial scan significantly slower than a visual-only scan.
+
+**What affects speed:**
+
+| Factor | Impact |
+|--------|--------|
+| **Storage I/O** | This is typically the dominant bottleneck. Local NVMe/SSD storage is dramatically faster than network storage (NAS/SMB/NFS). A scan that takes 2–5 minutes on a local drive can take 30+ minutes over a slow network link. |
+| **Number and length of videos** | Time scales linearly with total audio duration across all files. |
+| **CPU cores** | Audio decoding runs in parallel across all available cores. More cores = faster. |
+| **Native FFmpeg bindings** | When enabled (Settings → FFmpeg), native bindings avoid spawning a separate process per file, reducing overhead. Recommended for large libraries. |
+
+**Typical benchmarks** (800 video files, ~5–15 min average duration each):
+
+| Storage | First scan (fingerprinting) | Subsequent scans (cached) |
+|---------|----------------------------|--------------------------|
+| Local NVMe | ~2–5 minutes | seconds |
+| NAS over 1 Gbps SMB | 15–35 minutes | seconds |
+
+> **Tip:** If your videos are on network storage and the initial scan is too slow, consider copying them to a local drive for the first scan. The cached fingerprints persist in the database, so you can point VDF back at the network location for future scans without re-extracting.
+
 ## Settings
 
 | Setting | Default | Description |
