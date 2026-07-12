@@ -1,54 +1,50 @@
-## Overview
+# How Duplicate Detection Works
 
-Video Duplicate Finder does **not** compare files byte-by-byte. Instead, it
-analyzes the **visual content** of videos and images — meaning it can find
-duplicates even if they were re-encoded, resized, or have different file formats.
+Video Duplicate Finder does **not** compare files byte by byte. It analyzes the **visual content** of videos and images, which is why it finds duplicates even when they were re-encoded, resized or saved in a different format.
 
----
+## For videos
 
-## For Videos
+The scanner samples a number of frames spread evenly across each video (**Frames sampled per video** in Settings > Scanning; 1 = midpoint only, 3 = at 25/50/75% and so on). Each sampled frame is stored in the database as a small grayscale fingerprint (16x16 or 32x32 pixels, chosen on first launch).
 
-The app samples a number of frames spread evenly across each video (configurable
-via **Thumbnail Count** in settings). Each frame is then compared against the
-corresponding frame of every other video.
+Two videos count as duplicates when their frames are similar enough, controlled by the **Similarity threshold**. 100% only finds near-identical frames, around 95% catches typical re-encodes, and lower values also surface watermarked or cropped copies at the cost of false positives. The [scan profiles](Setup-&-Use#what-to-look-for) set this for you: 98% for *Exact & near duplicates*, 92% for *Edited & altered copies*.
 
-Two videos are considered duplicates when their frames look similar enough —
-controlled by the **Similarity Threshold** setting (default: 96%). A higher
-value means the videos must look almost identical; a lower value is more lenient
-and will catch more duplicates, but may also produce false positives.
+More sampled frames mean fewer coincidental matches but a slower scan and a bigger database. 1 to 3 frames work well for most collections.
 
-> **Tip:** 1–3 thumbnails with a 95–97% threshold works well for most
-> collections. Use a lower threshold if your duplicates have visible differences
-> like watermarks or slight color grading.
+## For images
 
----
+Images are compared the same way as individual video frames, purely by visual content. Resolution and file format don't matter.
 
-## For Images
+## Two comparison algorithms
 
-Images are compared the same way as individual video frames — purely by visual
-content. Resolution and file format don't matter.
+- **Grayscale difference** *(default)* - compares the sampled frames pixel by pixel. Works well for re-encodes, watermarks and most common duplicate cases.
+- **pHash** (Settings > Matching) - a perceptual hash that is much faster on large libraries and more robust to small brightness and contrast shifts, but slightly coarser. Requires the 32x32 database format. In pHash mode the **Required matching samples** setting controls what fraction of the sampled frame positions must individually pass the threshold (60% by default), which suppresses matches based on a single coincidental frame.
 
----
+Images always use the grayscale comparison regardless of this setting.
 
-## Duration Filtering
+## Duration filtering
 
-Videos that differ significantly in length are skipped before any visual
-comparison takes place (configurable via **Duration Difference** in settings,
-default: 20%). This speeds up scanning for large collections.
+Videos whose lengths differ by more than the **Duration tolerance** (default 20%) are never compared at all. This is a big speedup for large collections, but it also means a heavily trimmed copy will not be found by the standard comparison; that is what [partial clip detection](Partial-Clip-Detection) and the [AI partial pass](AI-Matching) are for. A floor and cap in seconds are available for fine-tuning, and setting the percentage to 0 disables the percent rule.
 
----
+## Optional matching features
 
-## What It Can and Cannot Detect
+- **Compare horizontally flipped** - catches mirror-image re-uploads. Matches are marked as flipped in the results. Roughly doubles the comparison work.
+- **Ignore black / white pixels** - lets letterboxed or bordered copies match their clean originals. Rarely causes false positives; slightly slower.
+- **[AI matching](AI-Matching)** - an additional pass with neural image embeddings that finds cropped, zoomed and heavily edited copies the methods above miss, plus a visual clip detection that needs no audio.
+- **[Partial clip detection](Partial-Clip-Detection)** - audio-fingerprint matching for clips cut from longer videos.
+
+## What it can and cannot detect
 
 **Can detect:**
 - Re-encoded or re-compressed duplicates
-- Duplicates at different resolutions
+- Duplicates at different resolutions or frame rates
 - Videos with overlaid watermarks or logos
-- Horizontally flipped/mirrored versions (if enabled in settings)
-- Partial clips from a longer video (via audio fingerprinting — see
-  [Partial Clip Detection](https://github.com/0x90d/videoduplicatefinder/wiki/Partial-Clip-Detection))
+- Horizontally flipped/mirrored versions (if enabled)
+- Letterboxed/bordered copies (with black/white pixel handling enabled)
+- Cropped, zoomed or heavily edited copies (with [AI matching](AI-Matching) enabled)
+- Clips cut from a longer video (via [audio fingerprinting](Partial-Clip-Detection) or the [AI partial pass](AI-Matching))
 
 **Cannot detect:**
-- Videos with heavy edits, color changes, or speed adjustments
-- Audio-only duplicates
-- Duplicates where frames look visually very different
+- Speed-adjusted or time-stretched copies
+- Audio-only duplicates (different visuals, same soundtrack, on purpose: see the visual confirmation in partial clip detection)
+- HDR vs. SDR versions of the same video (the tone difference is too large for frame comparison)
+- Duplicates whose frames simply look too different
