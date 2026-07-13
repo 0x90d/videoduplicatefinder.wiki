@@ -62,6 +62,8 @@ Duplicates appear in groups. For each file you see thumbnails, resolution, durat
 - **Auto-select** files per group by quality, duration, file size or a custom expression, then delete, move or recycle the marked files
 - **Filter** the list by path, size, group type and other criteria
 
+Previews too small? Drag the handle next to the **Preview** column header to make them larger. Previews never upscale past the extracted images, so for really big previews also raise the thumbnail width in the settings and rescan. With higher *Frames sampled per video* counts the preview wraps into a grid instead of one long strip, keeping each frame visible.
+
 When you are done, **New scan** takes you back to the setup screen with your folder list intact.
 
 ## Common adjustments
