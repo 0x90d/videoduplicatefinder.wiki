@@ -50,7 +50,7 @@ An override always wins over automatic classification.
 
 The **native FFmpeg bindings** (Settings > Processing) bring a large performance improvement because VDF calls the FFmpeg libraries directly instead of spawning an ffmpeg process per file. They require a recent **shared, stable** FFmpeg release; development/master builds are not supported and will crash. If native decoding fails for a file, VDF automatically falls back to the ffmpeg executable for it.
 
-**Hardware acceleration** (GPU decode) can be enabled in the same section. `auto` picks a suitable method; `none` is the safe choice if decoding fails or thumbnails look corrupted.
+**Hardware acceleration** (GPU decode) can be enabled in the same section. It mainly pays off on high-resolution material; for overall scan speed the native bindings are the bigger win. `auto` picks a suitable method but is not supported together with the native bindings - there, pick the mode matching your system (Windows: `d3d11va`, Linux: `vaapi`, macOS: `videotoolbox`). `none` is the safe choice if decoding fails or thumbnails look corrupted.
 
 ## General advice
 
