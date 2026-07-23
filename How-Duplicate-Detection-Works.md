@@ -18,8 +18,9 @@ Images are compared the same way as individual video frames, purely by visual co
 
 - **Grayscale difference** *(default)* - compares the sampled frames pixel by pixel. Works well for re-encodes, watermarks and most common duplicate cases.
 - **pHash** (Settings > Matching) - a perceptual hash whose comparison is much faster on large libraries. Neither algorithm is strictly more accurate: pHash is more robust to brightness, contrast and scaling changes, while the grayscale difference is more sensitive to fine detail. Requires the 32x32 database format. In pHash mode the **Required matching samples** setting controls what fraction of the sampled frame positions must individually pass the threshold (60% by default), which suppresses matches based on a single coincidental frame.
+- **Combined mode** (Settings > Matching > "Run both algorithms") - runs grayscale AND pHash on every pair in a single comparison pass. A match by either algorithm counts, and each result group shows badges naming the algorithm(s) that found it, so you can see directly which one works better for your library. Because the pHashes are derived from the same stored grayscale samples, this costs one extra comparison per pair, not a second scan of the files. The scan log also reports how many matches each algorithm contributed. Requires the 32x32 database format, like pHash.
 
-Images always use the grayscale comparison regardless of this setting.
+Images always use the grayscale comparison regardless of this setting (in combined mode their groups therefore always carry the grayscale badge).
 
 ## Duration filtering
 
