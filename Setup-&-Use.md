@@ -58,7 +58,7 @@ The first scan is always the slowest because every file has to be read and analy
 
 Duplicates appear in groups. For each file you see thumbnails, resolution, duration, codecs, size and more. From here you can:
 
-- **Compare** two files side by side in a dedicated comparer window
+- **Compare** two files in a dedicated comparer window: side by side, swipe, stacked, difference or blink view, with synced zoom and per-side frame stepping. The difference view marks regions where the two versions actually differ (logos, subtitles, crops) in red and deliberately ignores plain brightness or contrast shifts; a sensitivity slider controls how much it flags. The blink view (key B) alternates both files in place, so even subtle differences pop out as flicker
 - **Auto-select** files per group by quality, duration, file size or a custom expression, then delete, move or recycle the marked files
 - **Filter** the list by path, size, group type and other criteria
 
