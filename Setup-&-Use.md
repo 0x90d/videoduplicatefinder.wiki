@@ -28,7 +28,7 @@ A scan is set up in two steps on the home screen:
 
 ### Where to look
 
-Add the folders you want to scan. You can also **drag and drop** folders onto the window (hold **Alt** while dropping to add them as excluded folders). Each folder shows a file count once it has been indexed; counting runs in the background and never delays scanning. Subfolders are included by default.
+Add the folders you want to scan. You can also **drag and drop** folders onto the window (hold **Alt** while dropping to add them as excluded folders). Each folder shows a file count once it has been indexed; counting runs in the background and never delays scanning. Subfolders are included by default. Hidden folders are scanned too; only folders that are both hidden and system (the ones the OS owns, such as the recycle bin) are skipped, and the log says how many were skipped under each included folder. A folder you add directly is always scanned, whatever its attributes.
 
 ### What to look for
 
