@@ -2,6 +2,7 @@
 
 **Getting started**
 - [Setup & Use](Setup-&-Use)
+- [Accessibility](Accessibility)
 
 **How it works**
 - [How Duplicate Detection Works](How-Duplicate-Detection-Works)

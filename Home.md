@@ -3,6 +3,7 @@ Video Duplicate Finder (VDF) finds duplicate videos and images by comparing thei
 ## Where to start
 
 - **[Setup & Use](Setup-&-Use)** - install, first launch, and your first scan
+- **[Accessibility](Accessibility)** - keyboard, screen readers, high contrast, text size, and what follows your system settings
 - **[How Duplicate Detection Works](How-Duplicate-Detection-Works)** - what the scanner actually compares and how to tune it
 - **[AI Matching](AI-Matching)** - the optional neural pass for edited copies and visual clip detection
 - **[Partial Clip Detection](Partial-Clip-Detection)** - finding excerpts of longer videos via audio fingerprinting
