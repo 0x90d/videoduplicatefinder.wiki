@@ -64,6 +64,8 @@ Duplicates appear in groups. For each file you see thumbnails, resolution, durat
 
 Previews too small? Drag the handle next to the **Preview** column header to make them larger. Previews never upscale past the extracted images, so for really big previews also raise the thumbnail width in the settings and rescan. With higher *Frames sampled per video* counts the preview wraps into a grid instead of one long strip, keeping each frame visible.
 
+The **web interface** shows one preview per file, the middle one of the sampled frames. Its **Compare** window steps through all of them with the arrow buttons or the left and right arrow keys, and shows the position of each frame under it. For a partial clip both sides show the same moment: the source is shifted by the offset the clip was found at, and there are always at least three frames to step through.
+
 When you are done, **New scan** takes you back to the setup screen with your folder list intact.
 
 ## Common adjustments
