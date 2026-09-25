@@ -56,6 +56,10 @@ Audio fingerprinting requires **decoding the full audio track** of every video f
 | **Require visual match** | on | Audio matches must also pass a visual frame check at the matched offset. This suppresses false positives from videos that merely share a soundtrack (e.g. different clips reusing the same song) but show different content. Turn it off if you specifically want same-audio matches. |
 | **Min visual similarity (%)** | 85 | Threshold for that visual confirmation check. |
 
+**How the visual confirmation works.** A few frames are compared inside the stretch where the audio matched, the clip's frames against the source's frames at the matched offset. If that stretch has no video in the source at all (the audio match lies beyond the end of the source's picture), the match is rejected, since nothing can confirm it. Only when frames exist but cannot be decoded does the audio decide alone.
+
+When a clip matches the audio of several sources, it is first tried with the longest one. If the visual check rejects that pair, the clip is tried with its next candidate source, and so on, so a wrong long source cannot hide the right one. Only the pairs actually picked are decoded, not all candidates.
+
 ## Interpreting results
 
 Partial clip results appear in the normal duplicate list alongside visual duplicates. Look for:

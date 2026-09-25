@@ -48,6 +48,7 @@ The CLI exposes the same switches: `--ai-matching`, `--ai-percent`, `--ai-partia
 - Whole-video AI matching adds roughly **50 ms per file** to a scan (embedding extraction happens in the same FFmpeg pass that grabs the regular frames).
 - AI partial detection is more expensive because it decodes keyframes across the whole timeline; expect the first scan with it enabled to take noticeably longer. Everything is cached, so this cost is paid once per file.
 - All inference runs on the CPU. No GPU is required.
+- A video whose keyframes cannot be decoded (a damaged file) is remembered and skipped by later scans, so it does not cost the same hours again on every scan. It is sampled again once the file changes, or on every scan with **Always retry failed sampling** (Settings > Scanning) turned on.
 
 ## AI partial detection vs. audio partial clip detection
 

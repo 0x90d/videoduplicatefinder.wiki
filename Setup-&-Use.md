@@ -59,8 +59,17 @@ The first scan is always the slowest because every file has to be read and analy
 Duplicates appear in groups. For each file you see thumbnails, resolution, duration, codecs, size and more. From here you can:
 
 - **Compare** two files in a dedicated comparer window: side by side, swipe, stacked or single view, with synced zoom and per-side frame stepping. The **Highlight differences** toggle draws a red rectangle around each area where the two files actually differ (logos, subtitles, crops), so you can zoom straight into the marked spot and inspect it; plain brightness or contrast shifts are deliberately ignored, and a sensitivity slider controls how much gets flagged
-- **Auto-select** files per group by quality, duration, file size or a custom expression, then delete, move or recycle the marked files
-- **Filter** the list by path, size, group type and other criteria
+- **Auto-select** files per group by quality, duration, file size or a custom expression, then delete, move or recycle the marked files. Moving and copying show how far they are, also while one large file is being copied to another drive
+- **Keep best** or **Check all in group** from a group's header (right-click, or the row menu). Check all marks every file of the group, for groups where you want no copy at all; "Already deleted" entries are left out
+- **Filter** the list by path, size, group type and other criteria. **Hide groups with one file left** hides groups in which at most one file still exists, for example after you deleted a folder whose files are now listed as "Already deleted" next to their remaining copies
+
+**What decides "best".** *Check lowest quality* asks for the order of the quality criteria (duration, resolution, bitrate, frame rate, bits per pixel, audio bitrate, size). Each criterion has a box: unchecked ones are ignored completely, wherever they stand. Size comes twice. *Size (smaller file wins)* is on by default and treats the smaller of otherwise equal files as better; *Size (larger file wins)* is off by default and is meant for archives, where a lossless PNG should beat its JPG or an original its recompressed copy. Whichever of the two is checked and ranks higher wins. The same order decides the **BEST** badge, **Keep best** and the comparer.
+
+**Colors.** In each group, the best value of a column is green and the others red. A value that every file of the group shares is shown in the normal text color, because there is nothing to choose between. The green size is the smaller file, or the larger one when *Size (larger file wins)* is the size criterion in use.
+
+**Dates.** The date under the size is when the file was created. Copying or downloading a file sets that to the moment of the copy, so **Show the date modified** (Settings > Results & database) switches the column, the date sort, the details and *Check oldest / newest* to the date the file was last changed, which usually survives a copy. For photos, *Use EXIF creation date* (Settings > Scanning) replaces the creation date with the date the photo was taken.
+
+The metadata columns describe the video itself. Embedded cover art or a thumbnail stored in the file is not mistaken for the video.
 
 Previews too small? Drag the handle next to the **Preview** column header to make them larger. Previews never upscale past the extracted images, so for really big previews also raise the thumbnail width in the settings and rescan. With higher *Frames sampled per video* counts the preview wraps into a grid instead of one long strip, keeping each frame visible.
 

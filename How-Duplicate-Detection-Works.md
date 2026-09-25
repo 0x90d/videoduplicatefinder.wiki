@@ -40,6 +40,7 @@ Videos whose lengths differ by more than the **Duration tolerance** (default 20%
 - Duplicates at different resolutions or frame rates
 - Videos with overlaid watermarks or logos
 - Horizontally flipped/mirrored versions (if enabled)
+- Phone videos and photos stored sideways with a rotation tag, against copies whose pixels were turned when they were re-encoded. Every frame is turned upright before it is compared, the same way FFmpeg shows it, whether VDF decodes with the native FFmpeg libraries or the FFmpeg program
 - Letterboxed/bordered copies (with black/white pixel handling enabled)
 - Cropped, zoomed or heavily edited copies (with [AI matching](AI-Matching) enabled)
 - Clips cut from a longer video (via [audio fingerprinting](Partial-Clip-Detection) or the [AI partial pass](AI-Matching))

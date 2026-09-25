@@ -41,7 +41,11 @@ Everything can be reached without a mouse.
 - Which columns the results list shows is set under **Settings > Results & database**.
 - In the comparer, **A** and **D** keep the left or right file, **Space** goes to the next pair, the arrow keys step through frames. A slider that has focus keeps its plain left and right arrow keys.
 
-When you start a scan, focus moves to **Pause**, and when the scan ends it moves to the first result, so that you never end up nowhere.
+- In the quality order dialog (*Check lowest quality*), the arrow keys pick a criterion and **Space** switches it on or off; each criterion is read with "used" or "ignored".
+
+When you start a scan, focus moves to **Pause**, and when the scan ends it moves to the first result, so that you never end up nowhere. When the results list changes under you (a delete, a collapsed group, a filter), focus stays on the same file or group, or moves to whatever now stands in its place.
+
+A switch that is on is filled with the accent color, so on and off differ by more than the position of the knob.
 
 ## Screen readers
 
