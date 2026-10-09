@@ -18,6 +18,8 @@ The AI pass needs two components that are not bundled with VDF:
 
 Together they are roughly a **100 MB one-time download**, stored next to VDF's database. Use the **Download** button under Settings > Matching > AI components, or just start an AI scan: if the components are missing, VDF offers to download them first. As with FFmpeg, nothing AI-related is included in normal releases; you only get it if you opt in.
 
+On Windows, ONNX Runtime also needs the **Microsoft Visual C++ Redistributable**. Most PCs already have it, but VDF itself does not need it, so a PC can run VDF fine and still lack it. See Troubleshooting below.
+
 ## How it works
 
 ### Whole-video matching
@@ -69,6 +71,9 @@ Raise the AI similarity threshold (whole-video matches) or the AI frame hit thre
 
 **An edited copy is still not found**
 Lower the AI similarity threshold to ~92%. If the copy is also trimmed, make sure AI partial detection is enabled, since whole-video matching compares matching timeline positions and cannot bridge large time shifts on its own.
+
+**An AI scan stops right away with "ONNX Runtime could not be loaded"**
+The log line says why. On Windows it usually names missing files such as `VCRUNTIME140_1.dll`: the Microsoft Visual C++ Redistributable is missing or outdated. Install the current one ([x64](https://aka.ms/vc14/vc_redist.x64.exe), [ARM64](https://aka.ms/vc14/vc_redist.arm64.exe)) and restart VDF. Older VDF builds reported the same problem as "Unable to find an entry point named 'OrtGetApiBase'" or simply crashed, because they then loaded the older ONNX Runtime that comes with Windows.
 
 **The components fail to download**
 The runtime comes from the official ONNX Runtime GitHub release and the model from a VDF release mirror (with an upstream fallback), so a firewall or proxy blocking GitHub is the usual culprit. The files land in the `ai` folder next to VDF's database; you can copy that folder from another machine if needed.
