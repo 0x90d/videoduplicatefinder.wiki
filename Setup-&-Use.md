@@ -6,7 +6,7 @@ This page walks new users through installing Video Duplicate Finder, the first l
 
 ### 1) FFmpeg & FFprobe
 
-VDF requires **ffmpeg** and **ffprobe**. If they are missing, the program offers to download them on first launch. Alternatively, place them in the application directory or make them available on the PATH. If the automatic download fails, see the project readme for manual installation instructions.
+VDF requires **ffmpeg** and **ffprobe**. If they are missing, the program offers to download them on first launch (Windows and Linux, x64 and ARM64; on macOS install them with Homebrew: `brew install ffmpeg`). Alternatively, place them in the application directory or make them available on the PATH. If the automatic download fails, see the project readme for manual installation instructions. The [native FFmpeg bindings](Performance-&-Parallelism#native-ffmpeg-bindings) need FFmpeg 9.
 
 ### 2) Choose a database format (first launch only)
 

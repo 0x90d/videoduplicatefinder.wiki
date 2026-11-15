@@ -48,7 +48,9 @@ An override always wins over automatic classification.
 
 ## Native FFmpeg bindings
 
-The **native FFmpeg bindings** (Settings > Processing) bring a large performance improvement because VDF calls the FFmpeg libraries directly instead of spawning an ffmpeg process per file. They require a recent **shared, stable** FFmpeg release; development/master builds are not supported and will crash. If native decoding fails for a file, VDF automatically falls back to the ffmpeg executable for it.
+The **native FFmpeg bindings** (Settings > Processing) bring a large performance improvement because VDF calls the FFmpeg libraries directly instead of spawning an ffmpeg process per file. They require the **shared** libraries of a stable **FFmpeg 9** release; development/master builds are not supported and will crash. If native decoding fails for a file, VDF automatically falls back to the ffmpeg executable for it.
+
+Updating from a VDF that used FFmpeg 8: if the native bindings are on and VDF finds FFmpeg libraries of another version (typically the FFmpeg 8 an older VDF downloaded into its folder), it tells you which version it found and where, and offers the FFmpeg 9 download. The desktop app asks at startup and again when a scan starts, the web interface shows a notice with a download button on the scan page, and the command line stops with an explanation when `--native-ffmpeg` is given. After the download, VDF removes the FFmpeg libraries of the old version from its own folder. If you would rather keep your FFmpeg, turn the native bindings off; scans then use the ffmpeg executable. On macOS there is no download to offer: install FFmpeg 9 with Homebrew (`brew upgrade ffmpeg`).
 
 **Hardware acceleration** (GPU decode) can be enabled in the same section. It mainly pays off on high-resolution material; for overall scan speed the native bindings are the bigger win. `auto` picks a suitable method but is not supported together with the native bindings - there, pick the mode matching your system (Windows: `d3d11va`, Linux: `vaapi`, macOS: `videotoolbox`). `none` is the safe choice if decoding fails or thumbnails look corrupted.
 
