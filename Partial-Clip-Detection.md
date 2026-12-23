@@ -52,13 +52,15 @@ Audio fingerprinting requires **decoding the full audio track** of every video f
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Min clip / source ratio (%)** | 10 | The clip must be at least this percentage of the source duration. Raise this to ignore very short excerpts; lower it to catch shorter clips. |
-| **Min audio similarity (%)** | 80 | How closely the audio fingerprints must match. Lower this if clips were re-encoded with heavy compression or audio processing. 70-75% is a reasonable minimum. |
+| **Min audio similarity (%)** | 80 | How closely the audio fingerprints must match. Lower this if clips were re-encoded with heavy compression or audio processing. 70-75% is a reasonable minimum. Clips that merely start between two seconds of the source do not need a lower value, see the second look below. |
 | **Require visual match** | on | Audio matches must also pass a visual frame check at the matched offset. This suppresses false positives from videos that merely share a soundtrack (e.g. different clips reusing the same song) but show different content. Turn it off if you specifically want same-audio matches. |
 | **Min visual similarity (%)** | 85 | Threshold for that visual confirmation check. |
 
 **How the visual confirmation works.** A few frames are compared inside the stretch where the audio matched, the clip's frames against the source's frames at the matched offset. If that stretch has no video in the source at all (the audio match lies beyond the end of the source's picture), the match is rejected, since nothing can confirm it. Only when frames exist but cannot be decoded does the audio decide alone.
 
 When a clip matches the audio of several sources, it is first tried with the longest one. If the visual check rejects that pair, the clip is tried with its next candidate source, and so on, so a wrong long source cannot hide the right one. Only the pairs actually picked are decoded, not all candidates.
+
+**Clips just below the audio threshold get a second look.** Fingerprints describe the audio in one-second blocks. A clip cut in the middle of such a block does not line up with its source and can score 70-80% although it is an exact excerpt. When a pair scores at least 70% but misses your threshold, VDF reads the clip's audio once more and compares it at sub-second offsets. The progress display calls this step "re-checking near-miss clips". Only those clips are read again, but on every scan in which they still score just below the threshold.
 
 ## Interpreting results
 
